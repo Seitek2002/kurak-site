@@ -6,67 +6,104 @@
  * его ставит скрипт в layout до отрисовки). Блок объявлен и на :root:has(...), чтобы фон body и
  * полоса прокрутки брали те же токены. Фирменные цвета пришлют: меняются в этом блоке.
  */
+
+/* Текст: Onest (вариативный 100–900) из ./fonts, с cyrillic-ext: Ң ң Ү ү Ө ө своими глифами */
+@font-face {
+  font-family: "Onest V9";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/onest-cyrillic-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Onest V9";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/onest-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest V9";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/onest-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Onest V9";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/onest-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 .v9-theme[data-mode="dark"],
 :root:has(.v9-theme[data-mode="dark"]) {
-  --v9-bg: #000000;
-  --v9-fg: #fdf4e3;             /* крем логотипа: 18.6:1 */
-  --v9-fg-2: #aba195;           /* подписи: 8.3:1 на чёрном, 7.1:1 на карточке */
+  --v9-bg: #000;
+  --v9-fg: #fdf4e3;             /* крем логотипа */
+  --v9-fg-2: #aba195;           /* подписи */
   --v9-card: #1a1612;
   --v9-card-2: #26201b;
   --v9-line: #342c26;
   --v9-line-strong: #62574d;
-  --v9-field-line: #8a7e72;     /* граница поля: 4.6:1 */
+  --v9-field-line: #8a7e72;     /* граница поля */
   --v9-brand: #dc0f0a;          /* красный логотипа: кнопка заявки, лента, знак */
   --v9-brand-hover: #b30c08;
-  --v9-on-brand: #fff8ee;       /* 5:1 на красном */
-  --v9-accent: #ff5245;         /* красный для текста на чёрном: 6.5:1 */
+  --v9-on-brand: #fff8ee;
+  --v9-accent: #ff5245;         /* красный для текста на чёрном */
   --v9-inv: #fdf4e3;            /* контрастные секции: крем */
-  --v9-on-inv: #1f140f;         /* 16.9:1 */
-  --v9-on-inv-2: #5e4c40;       /* 7.5:1 */
-  --v9-accent-inv: #b10e09;     /* 6.5:1 на креме */
+  --v9-on-inv: #1f140f;
+  --v9-on-inv-2: #5e4c40;
+  --v9-accent-inv: #b10e09;
   --v9-wordmark: #fdf4e3;
   --v9-focus: #ff5245;
   --v9-focus-inv: #1f140f;
   --v9-error: #ff7a6e;
-  --v9-scrim: rgb(0 0 0 / 0.72);
-  --v9-glass: rgb(0 0 0 / 0.84);
+  --v9-scrim: #000000b8;
+  --v9-glass: #1a1612b8;
   --v9-sheet: #120f0c;
   --v9-sheet-line: #2e2620;
   --v9-photo-filter: saturate(0.9) brightness(0.88);
-  --v9-iris-hi: rgb(255 255 255 / 0.8);
-  --v9-bubble-core: rgb(253 244 227 / 0.04);
+  --v9-iris-hi: #fffc;
+  --v9-bubble-core: #fdf4e30a;
   --v9-scheme: dark;
 }
 
 .v9-theme[data-mode="light"],
 :root:has(.v9-theme[data-mode="light"]) {
   --v9-bg: #fdf4e3;             /* крем логотипа */
-  --v9-fg: #1f140f;             /* тёплые чернила: 16.9:1 */
-  --v9-fg-2: #6b574a;           /* 6.2:1 на креме, 5.4:1 на карточке */
+  --v9-fg: #1f140f;             /* тёплые чернила */
+  --v9-fg-2: #6b574a;
   --v9-card: #f5e7cd;           /* лён */
   --v9-card-2: #efdcba;
   --v9-line: #e3cdaa;
   --v9-line-strong: #b69a80;
-  --v9-field-line: #8c7360;     /* граница поля: 4.2:1 */
+  --v9-field-line: #8c7360;
   --v9-brand: #dc0f0a;
   --v9-brand-hover: #b30c08;
   --v9-on-brand: #fff8ee;
-  --v9-accent: #b10e09;         /* красный для текста на креме: 6.5:1 */
+  --v9-accent: #b10e09;         /* красный для текста на креме */
   --v9-inv: #1f140f;            /* контрастные секции: чернила */
   --v9-on-inv: #fdf4e3;
-  --v9-on-inv-2: #cdb8a5;       /* 9.4:1 */
-  --v9-accent-inv: #ff6b5e;     /* 6.6:1 на чернилах */
+  --v9-on-inv-2: #cdb8a5;
+  --v9-accent-inv: #ff6b5e;
   --v9-wordmark: #dc0f0a;       /* знак как в оригинале: красный на креме */
   --v9-focus: #b10e09;
   --v9-focus-inv: #fdf4e3;
   --v9-error: #b10e09;
-  --v9-scrim: rgb(31 20 15 / 0.55);
-  --v9-glass: rgb(253 244 227 / 0.9);
+  --v9-scrim: #1f140f8c;
+  --v9-glass: #fdf4e3c7;
   --v9-sheet: #fdf4e3;
   --v9-sheet-line: #e3cdaa;
   --v9-photo-filter: saturate(0.95);
-  --v9-iris-hi: rgb(255 255 255 / 0.95);
-  --v9-bubble-core: rgb(31 20 15 / 0.03);
+  --v9-iris-hi: #fffffff2;
+  --v9-bubble-core: #1f140f08;
   --v9-scheme: light;
 }
 
@@ -77,17 +114,11 @@
   --v9-ember-0: #1c0503;
   --v9-ember-1: #4a0c07;
   --v9-ember-2: #8f1a0d;
-  --v9-ember-3: #b8401a;        /* центр свечения: крем на нём 5:1 */
+  --v9-ember-3: #b8401a;
   --v9-on-ember: #fdf4e3;
   --v9-pill-bg: #fdf4e3;
   --v9-pill-ink: #1f140f;
-
-  /* Плитки кейсов: глубокие тона в гамме логотипа (марена, чернильный, хвойный, охра) */
-  --v9-case-1: #6e2217; --v9-case-1-ink: #fdf4e3;   /* марена: 9.6:1 */
-  --v9-case-2: #252a36; --v9-case-2-ink: #fdf4e3;   /* чернильный: 13.4:1 */
-  --v9-case-3: #1e3a31; --v9-case-3-ink: #fdf4e3;   /* хвойный: 11.5:1 */
-  --v9-case-4: #b4843f; --v9-case-4-ink: #1f140f;   /* охра: 5.6:1 */
-  --v9-note-bg: rgb(20 12 8 / 0.72);                  /* подпись «фото по теме» поверх фото */
+  --v9-note-bg: #140c0899;      /* подпись «фото по теме» поверх фото */
   --v9-note-fg: #fdf4e3;
 
   /* Курак-значки: основа красная, марена или песок, узоры кремом */
@@ -95,38 +126,31 @@
   --v9-kb-deep: #7e1710;
   --v9-kb-sand: #e2b977;
   --v9-kb-paper: #fdf4e3;
-  --v9-kb-stitch: rgb(253 244 227 / 0.8);
+  --v9-kb-stitch: #fdf4e3cc;
 
-  /* Пузыри клиентов: переливы плёнки в тонах логотипа */
-  --v9-iris-1: #dc0f0a;
-  --v9-iris-2: #e2b977;
-  --v9-iris-3: #fdf4e3;
-  --v9-iris-4: #8f1a12;
-  --v9-iris-5: #c98a3c;
-  --v9-mask-solid: #000000;
-  --v9-mask-soft: rgb(0 0 0 / 0.18);
-
-  /* ---------- Шрифт: голос заголовков как в меню услуг варианта 2 ---------- */
+  /* ---------- Шрифты: Kurak Display для вордмарка, Onest для текста и заголовков ---------- */
   --v9-font-display: var(--font-kurak-display), "Arial Black", system-ui, sans-serif;
-  --v9-font-text: var(--font-v9-text), system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Средняя ширина строчной буквы Kurak Display в em (замерено, с запасом): по ней заголовок подгоняется под самое длинное слово */
-  --v9-char: 0.8;
+  --v9-font-text: "Onest V9", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --v9-font-head: var(--v9-font-text);
   --v9-fs-xs: 0.8125rem;
   --v9-fs-sm: 0.9375rem;
-  --v9-fs-md: clamp(1.0625rem, 0.25vw + 0.85rem, 1.25rem);
-  --v9-fs-lg: clamp(1.125rem, 0.35vw + 0.95rem, 1.5rem);
-  --v9-fs-xl: clamp(1.25rem, 0.8vw + 0.95rem, 2.125rem);
-  --v9-fs-2xl: clamp(1.625rem, 1.5vw + 1rem, 3.25rem);
-  --v9-fs-h1: clamp(1.625rem, 3.1vw + 0.35rem, 6.5rem);
-  --v9-fs-statement: clamp(1.5rem, 2.2vw + 0.55rem, 4.25rem);
-  --v9-fs-mega: clamp(2.5rem, 7vw, 11rem);
+  --v9-fs-md: clamp(1rem, 0.15vw + 0.95rem, 1.125rem);
+  --v9-fs-lg: clamp(1.0625rem, 0.3vw + 0.98rem, 1.3125rem);
+  --v9-fs-xl: clamp(1.25rem, 0.5vw + 1.1rem, 1.625rem);
+  --v9-fs-h3: clamp(1.625rem, 1.3vw + 1.2rem, 2.75rem);
+  --v9-fs-h2: clamp(2.5rem, 5.4vw, 7rem);
+  --v9-fs-h1: clamp(2.125rem, 3.5vw + 0.4rem, 5.25rem);
+  --v9-fs-statement: clamp(1.625rem, 2.5vw + 0.6rem, 3.75rem);
+  --v9-track-tight: -0.045em;
+  --v9-track-head: -0.03em;
 
   /* ---------- Сетка и ритм ---------- */
   --v9-max: 1600px;
   --v9-gutter: clamp(16px, 3.3vw, 72px);
   --v9-gap: clamp(12px, 1.2vw, 24px);
   --v9-section: clamp(88px, 9vw, 200px);
-  --v9-radius-card: 12px;
+  --v9-radius-card: clamp(18px, 1.6vw, 28px);
+  --v9-radius-xl: clamp(24px, 2.8vw, 48px);
   --v9-head: 76px;
   --v9-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -147,6 +171,10 @@
   color: var(--v9-fg);
   font-family: var(--v9-font-text);
   font-size: var(--v9-fs-md);
+  font-feature-settings: "ss01" off;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   line-height: 1.55;
   overflow-x: clip;
 }
@@ -161,16 +189,21 @@
 :root:has(.v9-theme dialog[open]) { overflow: hidden; }
 
 /* Смена режима: короткая растворка через View Transitions (только без «уменьшить движение», см. ThemeToggle) */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 280ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.32s; }
 
-/* Базовые правила без веса (:where), чтобы классы модулей их перекрывали. Шрифт заголовков классы V9.module.css
-   задают явно: общий base.css ставит h1–h3 свой --font-display. У Kurak Display одно начертание: без жирного синтеза. */
+/* Плавная прокрутка Lenis (SmoothScroll.tsx): стили из пакета lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Базовые правила без веса (:where), чтобы классы модулей их перекрывали */
 :where(.v9-theme) ::selection { background: var(--v9-brand); color: var(--v9-on-brand); }
 :where(.v9-theme) :focus-visible { outline: 2px solid var(--v9-focus); outline-offset: 3px; }
-:where(.v9-theme) :where(h1, h2, h3, h4) { font-family: var(--v9-font-display); font-weight: 400; font-synthesis: none; }
+:where(.v9-theme) :where(h1, h2, h3, h4) { font-family: var(--v9-font-head); font-weight: 600; }
 :where(.v9-theme) a { text-underline-offset: 0.22em; }
 
-:where(.v9-theme) .fill { border-radius: 3px; border-width: 1.5px; }
+:where(.v9-theme) .fill { border: 1px dashed color-mix(in oklab, currentColor 45%, transparent); border-radius: 6px; }
 
 /* Курак-значки (KBadge.tsx): цвета лоскутов */
 :where(.v9-theme .kb) { display: block; flex: none; }
@@ -178,4 +211,4 @@
 .v9-theme .kb-deep { fill: var(--v9-kb-deep); }
 .v9-theme .kb-sand { fill: var(--v9-kb-sand); }
 .v9-theme .kb-paper { fill: var(--v9-kb-paper); }
-.v9-theme .kb-stitch { fill: none; stroke: var(--v9-kb-stitch); stroke-width: 0.9; stroke-dasharray: 2 1.6; }
+.v9-theme .kb-stitch { fill: none; stroke: var(--v9-kb-stitch); stroke-width: 0.9px; stroke-dasharray: 2 1.6; }

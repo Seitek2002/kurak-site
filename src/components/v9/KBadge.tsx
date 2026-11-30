@@ -95,18 +95,3 @@ export function KBadge({ id, className, stitched }: { id: BadgeId; className?: s
     </svg>
   );
 }
-
-/** Мини-курак: восемь лоскутов направлений, сшитых в один блок (4 × 2 или 8 в ряд) */
-export function MiniQuilt({ className, cols = 4 }: { className?: string; cols?: 4 | 8 }) {
-  const rows = BADGE_ORDER.length / cols;
-  return (
-    <svg viewBox={`0 0 ${cols * 24} ${rows * 24}`} className={["kb", className].filter(Boolean).join(" ")} aria-hidden="true" focusable="false" shapeRendering="crispEdges">
-      {BADGE_ORDER.map((id, i) => (
-        <g key={id} transform={`translate(${(i % cols) * 24} ${Math.floor(i / cols) * 24})`}>
-          <Motif id={id} />
-        </g>
-      ))}
-      <rect className="kb-stitch" x="1.6" y="1.6" width={cols * 24 - 3.2} height={rows * 24 - 3.2} shapeRendering="geometricPrecision" />
-    </svg>
-  );
-}

@@ -160,7 +160,7 @@ export function LeadForm({ lang }: { lang: Lang }) {
       <div className={s.formFoot}>
         <button
           type="submit"
-          className={`${s.btn} ${s.btnRed} ${s.submit}`}
+          className={`${s.btn} ${s.btnRed} ${s.btnGo} ${s.submit}`}
           disabled={status === "sending"}
           aria-busy={status === "sending" || undefined}
         >
