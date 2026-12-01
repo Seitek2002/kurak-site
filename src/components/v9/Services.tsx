@@ -6,8 +6,6 @@ import type { CategoryId } from "@/content/services";
 import { V9 } from "@/content/v9";
 import { useSelection } from "@/store/selection";
 import { Fill } from "../Fill";
-import { Shape } from "./Shape";
-import { KBadge } from "./KBadge";
 import { IconArrowDownRight, IconArrowOut } from "./Icons";
 import s from "./V9.module.css";
 
@@ -30,7 +28,7 @@ export function OpenCategory({ id, className, children }: { id: CategoryId; clas
   );
 }
 
-/** «Мы делаем»: восемь карточек 01–08 с курак-значком направления, по клику справа выезжает лист направления */
+/** «Мы делаем»: восемь карточек направлений, по клику справа выезжает лист направления */
 export function ServiceCards({ lang }: { lang: Lang }) {
   const picked = useSelection((st) => st.picked);
   const [openId, setOpenId] = useState<CategoryId | null>(null);
@@ -76,7 +74,6 @@ export function ServiceCards({ lang }: { lang: Lang }) {
                     {n} {V9.pickedHere[lang]}
                   </span>
                 )}
-                <KBadge id={c.id} className={s.cardBadge} stitched />
               </div>
             </li>
           );
@@ -89,7 +86,6 @@ export function ServiceCards({ lang }: { lang: Lang }) {
           </h3>
           <p className={s.cardSub}>{V9.notFoundText[lang]}</p>
           <IconArrowDownRight className={s.arrow} />
-          <Shape i={3} className={s.cardShape} />
         </li>
       </ul>
 
@@ -127,7 +123,6 @@ function Sheet({ c, lang, onClose }: { c: Category; lang: Lang; onClose: () => v
       </div>
 
       <div className={s.sheetHead}>
-        <KBadge id={c.id} className={s.sheetBadge} stitched />
         <p className={s.sheetShort}>
           {V9.sheetLabel[lang]}: {c.short[lang]}
         </p>

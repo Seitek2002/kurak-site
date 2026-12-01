@@ -1,4 +1,4 @@
-/** Иконки варианта 9: контур 1.75, цвет из currentColor. Все декоративные: подпись всегда рядом. */
+/** Иконки варианта 9: тонкий контур 1.5, цвет из currentColor. Только функциональные (каналы связи, файл, «поделиться», стрелка карточки); подпись всегда рядом. */
 type P = { className?: string };
 
 function Svg({ className, children }: P & { children: React.ReactNode }) {
@@ -7,7 +7,7 @@ function Svg({ className, children }: P & { children: React.ReactNode }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.75}
+      strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

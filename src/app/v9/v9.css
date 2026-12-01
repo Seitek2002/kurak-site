@@ -47,7 +47,7 @@
 :root:has(.v9-theme[data-mode="dark"]) {
   --v9-bg: #000;
   --v9-fg: #fdf4e3;             /* крем логотипа */
-  --v9-fg-2: #aba195;           /* подписи */
+  --v9-fg-2: #c2b8ab;           /* подписи: контраст 10:1 на чёрном */
   --v9-card: #1a1612;
   --v9-card-2: #26201b;
   --v9-line: #342c26;
@@ -59,7 +59,7 @@
   --v9-accent: #ff5245;         /* красный для текста на чёрном */
   --v9-inv: #fdf4e3;            /* контрастные секции: крем */
   --v9-on-inv: #1f140f;
-  --v9-on-inv-2: #5e4c40;
+  --v9-on-inv-2: #4f3e33;
   --v9-accent-inv: #b10e09;
   --v9-wordmark: #fdf4e3;
   --v9-focus: #ff5245;
@@ -79,7 +79,7 @@
 :root:has(.v9-theme[data-mode="light"]) {
   --v9-bg: #fdf4e3;             /* крем логотипа */
   --v9-fg: #1f140f;             /* тёплые чернила */
-  --v9-fg-2: #6b574a;
+  --v9-fg-2: #5a463a;           /* подписи: контраст 7.5:1 на креме */
   --v9-card: #f5e7cd;           /* лён */
   --v9-card-2: #efdcba;
   --v9-line: #e3cdaa;
@@ -91,7 +91,7 @@
   --v9-accent: #b10e09;         /* красный для текста на креме */
   --v9-inv: #1f140f;            /* контрастные секции: чернила */
   --v9-on-inv: #fdf4e3;
-  --v9-on-inv-2: #cdb8a5;
+  --v9-on-inv-2: #d9c6b4;
   --v9-accent-inv: #ff6b5e;
   --v9-wordmark: #dc0f0a;       /* знак как в оригинале: красный на креме */
   --v9-focus: #b10e09;
@@ -132,27 +132,35 @@
   --v9-font-display: var(--font-kurak-display), "Arial Black", system-ui, sans-serif;
   --v9-font-text: "Onest V9", system-ui, -apple-system, "Segoe UI", sans-serif;
   --v9-font-head: var(--v9-font-text);
-  --v9-fs-xs: 0.8125rem;
-  --v9-fs-sm: 0.9375rem;
-  --v9-fs-md: clamp(1rem, 0.15vw + 0.95rem, 1.125rem);
-  --v9-fs-lg: clamp(1.0625rem, 0.3vw + 0.98rem, 1.3125rem);
-  --v9-fs-xl: clamp(1.25rem, 0.5vw + 1.1rem, 1.625rem);
-  --v9-fs-h3: clamp(1.625rem, 1.3vw + 1.2rem, 2.75rem);
-  --v9-fs-h2: clamp(2.5rem, 5.4vw, 7rem);
-  --v9-fs-h1: clamp(2.125rem, 3.5vw + 0.4rem, 5.25rem);
-  --v9-fs-statement: clamp(1.625rem, 2.5vw + 0.6rem, 3.75rem);
-  --v9-track-tight: -0.045em;
-  --v9-track-head: -0.03em;
+  /* Шкала: текст 17–19px (на телефоне 17), подписи не меньше 14px; h1 > h2 > h3 на любой ширине */
+  --v9-fs-xs: 0.875rem;
+  --v9-fs-sm: clamp(1rem, 0.1vw + 0.95rem, 1.0625rem);
+  --v9-fs-md: clamp(1.0625rem, 0.2vw + 1rem, 1.1875rem);
+  --v9-fs-lg: clamp(1.125rem, 0.35vw + 1.03rem, 1.375rem);
+  --v9-fs-xl: clamp(1.3125rem, 0.5vw + 1.15rem, 1.75rem);
+  --v9-fs-h3: clamp(1.5rem, 1.1vw + 1.1rem, 2.375rem);
+  --v9-fs-h2: clamp(2.125rem, 3vw + 0.6rem, 4.5rem);
+  --v9-fs-h1: clamp(2.375rem, 3.6vw + 0.6rem, 5.75rem);
+  --v9-fs-statement: clamp(1.5rem, 1.9vw + 0.7rem, 3rem);
+  --v9-lh-text: 1.6;
+  --v9-measure: 62ch;
+  --v9-track-tight: -0.035em;
+  --v9-track-head: -0.025em;
 
   /* ---------- Сетка и ритм ---------- */
   --v9-max: 1600px;
   --v9-gutter: clamp(16px, 3.3vw, 72px);
   --v9-gap: clamp(12px, 1.2vw, 24px);
-  --v9-section: clamp(88px, 9vw, 200px);
-  --v9-radius-card: clamp(18px, 1.6vw, 28px);
-  --v9-radius-xl: clamp(24px, 2.8vw, 48px);
+  --v9-section: clamp(72px, 7vw, 152px);
+  --v9-radius-card: clamp(20px, 1.8vw, 30px);
+  --v9-radius-xl: clamp(24px, 2.6vw, 44px);
+  /* Блоки-карточки: внутри контейнера, отступ между соседними карточками и внутренний отступ */
+  --v9-panel-gap: clamp(12px, 1.2vw, 20px);
+  --v9-panel-pad: clamp(20px, 4.4vw, 88px);
   --v9-head: 76px;
+  /* Движение: мягкое замедление к концу (expo out) и ещё мягче для долгих переходов (quint out) */
   --v9-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --v9-ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Большие мониторы: контейнер шире, чтобы первый экран и сетки не тонули в полях */
@@ -175,7 +183,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  line-height: 1.55;
+  line-height: var(--v9-lh-text);
   overflow-x: clip;
 }
 
@@ -191,7 +199,7 @@
 /* Смена режима: короткая растворка через View Transitions (только без «уменьшить движение», см. ThemeToggle) */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.32s; }
 
-/* Плавная прокрутка Lenis (SmoothScroll.tsx): стили из пакета lenis */
+/* Плавная прокрутка Lenis (Motion.tsx): стили из пакета lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
@@ -203,7 +211,7 @@ html.lenis, html.lenis body { height: auto; }
 :where(.v9-theme) :where(h1, h2, h3, h4) { font-family: var(--v9-font-head); font-weight: 600; }
 :where(.v9-theme) a { text-underline-offset: 0.22em; }
 
-:where(.v9-theme) .fill { border: 1px dashed color-mix(in oklab, currentColor 45%, transparent); border-radius: 6px; }
+:where(.v9-theme) .fill { border: 1px dashed color-mix(in oklab, currentColor 45%, transparent); border-radius: 999px; padding-inline: 0.45em; }
 
 /* Курак-значки (KBadge.tsx): цвета лоскутов */
 :where(.v9-theme .kb) { display: block; flex: none; }

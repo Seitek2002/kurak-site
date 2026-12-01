@@ -18,7 +18,6 @@ import {
   type Lang,
 } from "@/content/kurak";
 import { CASE_TOPIC, PHOTOS, SECTIONS, V9 } from "@/content/v9";
-import { KURAK_TAGLINE } from "@/components/brand/KurakLogo";
 import { Fill } from "../Fill";
 import { PhotoSlot } from "../brand/PhotoSlot";
 import { SLOT_TEXT, casePhoto, clientLogo, reviewPhoto, teamPhoto } from "@/content/photos";
@@ -29,13 +28,14 @@ import { LeadForm } from "./LeadForm";
 import { MobileBar } from "./MobileBar";
 import { KMark } from "./Shape";
 import { BADGE_ORDER, KBadge } from "./KBadge";
+import { ToTop } from "./ToTop";
 import { Ribbon } from "./Ribbon";
 import { Contacts } from "./Contacts";
 import { PortfolioShare } from "./PortfolioShare";
 import { Photo } from "./Photo";
 import { AMark } from "./AMark";
 import { StatCount } from "./StatCount";
-import { SmoothScroll } from "./SmoothScroll";
+import { Motion } from "./Motion";
 import s from "./V9.module.css";
 
 const SHORT = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.short]));
@@ -59,21 +59,15 @@ const pad = (i: number) => String(i).padStart(2, "0");
 const words = (t: string) => t.split(/\s+/).filter(Boolean);
 const css = (v: Record<string, string | number>) => v as React.CSSProperties;
 
-/** Подпись над заголовком: красный треугольник, номер секции и название */
-function Eyebrow({ n, children }: { n?: number; children: React.ReactNode }) {
-  return (
-    <p className={s.eyebrow}>
-      {n ? <span className={s.eyebrowNum}>{pad(n)}</span> : null}
-      <span>{children}</span>
-    </p>
-  );
+/** Короткая подпись там, где у блока нет видимого заголовка («О нас», «Курак в цифрах») */
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className={s.eyebrow}>{children}</p>;
 }
 
-/** Шапка секции: номер и подпись, крупный заголовок слева, вводный текст справа */
-function SecHead({ n, label, id, title, lede }: { n: number; label: string; id: string; title: string; lede?: React.ReactNode }) {
+/** Шапка секции: крупный заголовок слева, вводный текст справа */
+function SecHead({ id, title, lede }: { id: string; title: string; lede?: React.ReactNode }) {
   return (
     <div className={s.secHead}>
-      <Eyebrow n={n}>{label}</Eyebrow>
       <h2 id={id} className={s.h2}>
         {title}
       </h2>
@@ -100,10 +94,11 @@ function HeroTitle({ lang }: { lang: Lang }) {
 
 /**
  * Вариант 9: подача креативного агентства. Первый экран: знак KURAK во всю ширину сшивается из лоскутов,
- * заголовок, заявка, наклейка, контакты, портфолио и красная лента ценностей. Дальше утверждение (слова
- * проявляются на прокрутке), фото-вставка, контрастный эллипс с кураком из восьми лоскутов, «Мы делаем»,
- * кейсы, цифры, команда, фото-вставка, клиенты и отзывы, подход, заявка и подвал с атрибуцией фото и
- * «Главная ↑». Тёмный и светлый режимы, плавная прокрутка Lenis на компьютере.
+ * заголовок, заявка, контакты, портфолио и красная лента ценностей. Дальше утверждение (слова проявляются
+ * на прокрутке), фото-карточка, кремовая карточка с кураком из восьми лоскутов, «Мы делаем», кейсы, цифры,
+ * команда, фото-карточка, клиенты и отзывы, подход, заявка и подвал с атрибуцией фото и кнопкой «Вверх».
+ * Широкие блоки оформлены карточками внутри контейнера (.plate). Тёмный и светлый режимы, плавная прокрутка
+ * Lenis на компьютере, анимации на прокрутке через GSAP (Motion.tsx).
  */
 export function V9Page({ lang }: { lang: Lang }) {
   const socials = CHANNELS.filter((x) => x.id === "instagram");
@@ -135,24 +130,6 @@ export function V9Page({ lang }: { lang: Lang }) {
               </div>
             </div>
             <div className={s.heroSide}>
-              {/* Наклейка: текст по кругу вращается, стрелка поворачивается при наведении */}
-              <a href="#form" className={s.sticker} aria-label={UI.apply[lang]}>
-                <svg viewBox="0 0 200 200" className={s.stickerRing} aria-hidden="true" focusable="false">
-                  <defs>
-                    <path id={`v9-st-${lang}`} d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
-                  </defs>
-                  <text>
-                    <textPath href={`#v9-st-${lang}`} textLength="474" lengthAdjust="spacing">
-                      {V9.stickerRing[lang].repeat(2)}
-                    </textPath>
-                  </text>
-                </svg>
-                <span className={s.stickerCore} aria-hidden="true">
-                  <svg viewBox="0 0 24 24" className={s.stickerArrow} focusable="false">
-                    <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </a>
               <h2 className={s.sideTitle}>{V9.contactsTitle[lang]}</h2>
               <Contacts lang={lang} />
               <PortfolioShare lang={lang} />
@@ -177,14 +154,14 @@ export function V9Page({ lang }: { lang: Lang }) {
         </section>
 
         {/* Фото-вставка: ручная работа */}
-        <figure className={s.band}>
+        <figure className={`${s.band} ${s.plate}`}>
           <Photo id="print" lang={lang} className={s.bandImg} />
           <figcaption className={s.bandCap}>
             {V9.photoBy[lang]}: {PHOTOS.print.author}, {PHOTOS.print.license}
           </figcaption>
         </figure>
 
-        {/* Контрастный эллипс заливает экран, восемь лоскутов направлений слетаются в один курак */}
+        {/* Кремовая карточка: восемь лоскутов направлений слетаются в один курак */}
         <Reveal labelledBy="v9-quilt">
           <ul className={s.quiltGrid} aria-label={V9.quiltLabel[lang]}>
             {BADGE_ORDER.map((id, i) => {
@@ -192,7 +169,7 @@ export function V9Page({ lang }: { lang: Lang }) {
               return (
                 <li key={id} className={s.qPatch} style={css({ "--i": i, "--dx": f.dx, "--dy": f.dy, "--r": f.r })}>
                   <KBadge id={id} className={s.qBadge} stitched />
-                  <span className={s.qLabel}>{SHORT[id]?.[lang]}</span>
+                  <span className="visually-hidden">{SHORT[id]?.[lang]}</span>
                 </li>
               );
             })}
@@ -205,16 +182,13 @@ export function V9Page({ lang }: { lang: Lang }) {
 
         {/* 01 Мы делаем */}
         <section id="services" className={`${s.wrap} ${s.section}`} aria-labelledby="v9-services">
-          <SecHead n={1} label={V9.nav.services[lang]} id="v9-services" title={V9.servicesTitle[lang]} lede={V9.servicesLede[lang]} />
+          <SecHead id="v9-services" title={V9.servicesTitle[lang]} lede={V9.servicesLede[lang]} />
           <ServiceCards lang={lang} />
 
           {/* Промо-баннер: ивенты и тои */}
           <aside className={s.promo} aria-labelledby="v9-promo">
             <div className={s.promoCopy}>
-              <span className={s.pill}>
-                <KBadge id="events" />
-                {V9.promoLabel[lang]}
-              </span>
+              <span className={s.pill}>{V9.promoLabel[lang]}</span>
               <h3 id="v9-promo" className={s.promoTitle}>
                 {V9.promoTitle[lang]}
               </h3>
@@ -222,18 +196,6 @@ export function V9Page({ lang }: { lang: Lang }) {
               <OpenCategory id="events" className={`${s.btn} ${s.btnLight} ${s.btnGo}`}>
                 {V9.promoCta[lang]}
               </OpenCategory>
-            </div>
-            <div className={s.ring} aria-hidden="true">
-              <svg viewBox="0 0 200 200" className={s.ringText} style={css({ "--ring-fs": lang === "ru" ? "9px" : "11.5px" })}>
-                <defs>
-                  <path id={`v9-ring-${lang}`} d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" />
-                </defs>
-                <text>
-                  <textPath href={`#v9-ring-${lang}`} textLength="527" lengthAdjust="spacing">
-                    {V9.promoRing[lang].repeat(lang === "ru" ? 2 : 1)}
-                  </textPath>
-                </text>
-              </svg>
             </div>
             <p className={s.ringNum}>
               <span className={s.ringBig}>5</span>
@@ -253,8 +215,6 @@ export function V9Page({ lang }: { lang: Lang }) {
         {/* 02 Кейсы: фото по теме и результат */}
         <section id="cases" className={`${s.wrap} ${s.section}`} aria-labelledby="v9-cases">
           <SecHead
-            n={2}
-            label={V9.nav.cases[lang]}
             id="v9-cases"
             title={V9.casesTitle[lang]}
             lede={
@@ -310,8 +270,8 @@ export function V9Page({ lang }: { lang: Lang }) {
         </section>
 
         {/* Контрастная секция: цифры досчитывают при появлении */}
-        <section className={s.stats} aria-labelledby="v9-stats">
-          <div className={s.wrap}>
+        <section className={`${s.stats} ${s.plate}`} aria-labelledby="v9-stats">
+          <div className={s.panelIn}>
             <Eyebrow>{V9.statsLabel[lang]}</Eyebrow>
             <h2 id="v9-stats" className="visually-hidden">
               {V9.statsLabel[lang]}
@@ -319,10 +279,6 @@ export function V9Page({ lang }: { lang: Lang }) {
             <ul className={s.statGrid}>
               {STATS.map((x, i) => (
                 <li key={i} className={s.stat}>
-                  <span className={s.statTop} aria-hidden="true">
-                    <span>{pad(i + 1)}</span>
-                    <KBadge id={BADGE_ORDER[(i * 2) % BADGE_ORDER.length]!} className={s.statBadge} stitched />
-                  </span>
                   <StatCount value={dt(x.value, lang)} className={s.statNum} />
                   <span className={s.statLabel}>{x.label[lang]}</span>
                 </li>
@@ -339,7 +295,7 @@ export function V9Page({ lang }: { lang: Lang }) {
 
         {/* 03 Команда */}
         <section id="team" className={`${s.wrap} ${s.section}`} aria-labelledby="v9-team">
-          <SecHead n={3} label={V9.nav.team[lang]} id="v9-team" title={V9.teamTitle[lang]} lede={V9.teamLede[lang]} />
+          <SecHead id="v9-team" title={V9.teamTitle[lang]} lede={V9.teamLede[lang]} />
           <ul className={s.people}>
             {TEAM.map((p) => {
               const label = `${SLOT_TEXT.portrait[lang]}: ${p.name.draft ? lowerFirst(p.role[lang]) : p.name.value[lang]}`;
@@ -347,7 +303,6 @@ export function V9Page({ lang }: { lang: Lang }) {
                 <li key={p.id} className={s.person}>
                   <div className={s.portrait} data-slot={`team-${p.id}`}>
                     <PhotoSlot kind="person" src={teamPhoto(p.id)} label={label} className={s.portraitPhoto} />
-                    <KBadge id={p.category} className={s.portraitBadge} stitched />
                   </div>
                   <h3 className={s.personName}>
                     <Fill value={dt(p.name, lang)} />
@@ -370,7 +325,7 @@ export function V9Page({ lang }: { lang: Lang }) {
         </section>
 
         {/* Фото-вставка: съёмка */}
-        <figure className={s.band}>
+        <figure className={`${s.band} ${s.plate}`}>
           <Photo id="camera" lang={lang} className={s.bandImg} />
           <figcaption className={s.bandCap}>
             {V9.photoBy[lang]}: {PHOTOS.camera.author}, {PHOTOS.camera.license}
@@ -379,7 +334,7 @@ export function V9Page({ lang }: { lang: Lang }) {
 
         {/* 04 Клиенты: логотипы и отзывы */}
         <section className={`${s.wrap} ${s.section}`} aria-labelledby="v9-clients">
-          <SecHead n={4} label={V9.eyebrow.clients[lang]} id="v9-clients" title={V9.clientsTitle[lang]} lede={V9.clientsText[lang]} />
+          <SecHead id="v9-clients" title={V9.clientsTitle[lang]} lede={V9.clientsText[lang]} />
           <ul className={s.logos}>
             {CLIENT_LOGOS.map((_, i) => (
               <li key={i} className={s.logo}>
@@ -410,15 +365,12 @@ export function V9Page({ lang }: { lang: Lang }) {
         </section>
 
         {/* 05 Контрастная секция: подход */}
-        <section className={s.process} aria-labelledby="v9-process">
-          <div className={s.wrap}>
-            <SecHead n={5} label={V9.eyebrow.process[lang]} id="v9-process" title={V9.processTitle[lang]} />
+        <section className={`${s.process} ${s.plate}`} aria-labelledby="v9-process">
+          <div className={s.panelIn}>
+            <SecHead id="v9-process" title={V9.processTitle[lang]} />
             <ol className={s.principles}>
               {PRINCIPLES.map((p, i) => (
                 <li key={i} className={s.principle}>
-                  <span className={s.principleNum} aria-hidden="true">
-                    {pad(i + 1)}
-                  </span>
                   <h3 className={s.principleTitle}>{p.title[lang]}</h3>
                   <p className={s.principleText}>{p.text[lang]}</p>
                 </li>
@@ -427,41 +379,43 @@ export function V9Page({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* 06 Заявка */}
-        <section id="form" className={`${s.wrap} ${s.section}`} aria-labelledby="v9-form">
-          <SecHead n={6} label={V9.eyebrow.form[lang]} id="v9-form" title={V9.formTitle[lang]} />
-          <div className={s.formGrid}>
-            <div className={s.stepsCol}>
-              <h3 className={s.stepsTitle}>{V9.stepsTitle[lang]}</h3>
-              <ol className={s.steps}>
-                {STEPS.map((st, i) => (
-                  <li key={i} className={s.step}>
-                    <span className={s.stepNum} aria-hidden="true">
-                      {pad(i + 1)}
-                    </span>
-                    <span className={s.stepTitle}>{st.title[lang]}</span>
-                    <span className={s.stepText}>
-                      {i === 0 ? (
-                        <>
-                          <Fill value={dt(RESPONSE_TIME, lang)} /> {st.text[lang]}
-                        </>
-                      ) : (
-                        st.text[lang]
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <Contacts lang={lang} className={s.stepsContacts} />
+        {/* Заявка: карточка с шагами слева и формой справа */}
+        <section id="form" className={`${s.formPanel} ${s.plate}`} aria-labelledby="v9-form">
+          <div className={s.panelIn}>
+            <SecHead id="v9-form" title={V9.formTitle[lang]} />
+            <div className={s.formGrid}>
+              <div className={s.stepsCol}>
+                <h3 className={s.stepsTitle}>{V9.stepsTitle[lang]}</h3>
+                <ol className={s.steps}>
+                  {STEPS.map((st, i) => (
+                    <li key={i} className={s.step}>
+                      <span className={s.stepNum} aria-hidden="true">
+                        {pad(i + 1)}
+                      </span>
+                      <span className={s.stepTitle}>{st.title[lang]}</span>
+                      <span className={s.stepText}>
+                        {i === 0 ? (
+                          <>
+                            <Fill value={dt(RESPONSE_TIME, lang)} /> {st.text[lang]}
+                          </>
+                        ) : (
+                          st.text[lang]
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <Contacts lang={lang} className={s.stepsContacts} />
+              </div>
+              <LeadForm lang={lang} />
             </div>
-            <LeadForm lang={lang} />
           </div>
         </section>
       </main>
 
       {/* Подвал */}
-      <footer id="contacts" className={s.footer}>
-        <div className={s.wrap}>
+      <footer id="contacts" className={`${s.footer} ${s.plate}`}>
+        <div className={s.panelIn}>
           <div className={s.footGrid}>
             <div className={s.footMain}>
               <KMark className={s.footMark} />
@@ -500,12 +454,6 @@ export function V9Page({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <a href="#top" className={s.bigTop} aria-label={UI.toTop[lang]} style={css({ "--em": lang === "ru" ? 6.3 : 7.7 })}>
-            {V9.toTop[lang]}
-            <svg viewBox="0 0 80 100" className={s.bigTopArrow} aria-hidden="true" focusable="false">
-              <polygon points="40,0 80,46 54,46 54,100 26,100 26,46 0,46" fill="currentColor" />
-            </svg>
-          </a>
           <nav aria-label={V9.footerNav[lang]}>
             <ul className={s.footNav}>
               {SECTIONS.map((x) => (
@@ -534,13 +482,13 @@ export function V9Page({ lang }: { lang: Lang }) {
             <span>
               © {new Date().getFullYear()} {V9.rights[lang]}
             </span>
-            <span className={s.tagline}>{KURAK_TAGLINE}</span>
+            <ToTop lang={lang} />
           </div>
         </div>
       </footer>
 
       <MobileBar lang={lang} />
-      <SmoothScroll />
+      <Motion />
     </div>
   );
 }

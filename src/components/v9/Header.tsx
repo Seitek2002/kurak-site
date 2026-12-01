@@ -6,7 +6,6 @@ import { LANGS, UI, variantPath, type Lang } from "@/content/kurak";
 import { SECTIONS, V9 } from "@/content/v9";
 import { useSelection } from "@/store/selection";
 import { KMark } from "./Shape";
-import { KBadge } from "./KBadge";
 import { ThemeToggle } from "./ThemeToggle";
 import s from "./V9.module.css";
 
@@ -80,10 +79,7 @@ export function Header({ lang }: { lang: Lang }) {
           <KMark className={s.markSvg} />
         </Link>
 
-        <p className={`${s.announce} ${s.fade}`}>
-          <KBadge id="pr" />
-          {V9.announce[lang]}
-        </p>
+        <p className={`${s.announce} ${s.fade}`}>{V9.announce[lang]}</p>
 
         <div className={s.headRight}>
           <nav aria-label={V9.navLabel[lang]} className={`${s.nav} ${s.fade}`}>
